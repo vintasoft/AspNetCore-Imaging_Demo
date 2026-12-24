@@ -114,7 +114,14 @@ namespace AspNetCoreImagingDemo
                 if (result.FontFiles.Count > 0)
                 {
                     // serialize font program controller
-                    Serialize(_fontProgramsControllerFilename, result);
+                    try
+                    {
+                        Serialize(_fontProgramsControllerFilename, result);
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("CustomFontProgramsController.Serialize: " + ex.Message);
+                    }
                 }
             }
 
